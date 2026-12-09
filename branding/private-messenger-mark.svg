@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">PRIVATE MESSENGER</title>
+  <desc id="desc">A secure conversation mark formed by two interlocking rounded message shapes.</desc>
+  <defs>
+    <linearGradient id="surface" x1="72" y1="56" x2="440" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172B4D"/>
+      <stop offset="1" stop-color="#0A1426"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="134" y1="126" x2="388" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63B3FF"/>
+      <stop offset="1" stop-color="#2878F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#surface)"/>
+  <path d="M119 174c0-35 28-63 63-63h142c35 0 63 28 63 63v83c0 35-28 63-63 63h-23l-57 48v-48h-62c-35 0-63-28-63-63v-83Z" fill="url(#accent)"/>
+  <path d="M169 213h174M169 258h112" fill="none" stroke="#F7FBFF" stroke-linecap="round" stroke-width="19"/>
+  <path d="M348 332c-9 13-24 21-41 21h-27l-38 32v-32h-12c-18 0-34-8-44-22" fill="none" stroke="#9CCEFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"/>
+</svg>
