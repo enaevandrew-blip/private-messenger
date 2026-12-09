@@ -1,0 +1,73 @@
+name: PRIVATE MESSENGER desktop builds
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - private-messenger/project-foundation
+    paths:
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "ts/**"
+      - "build/**"
+      - "config/**"
+      - "images/**"
+      - ".github/workflows/private-messenger-desktop.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-messenger-desktop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-22.04
+          - windows-2022
+          - macos-14
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Enable pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+          cache: pnpm
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnotify-dev libxtst-dev libnss3 libasound2-dev libxss1 libsecret-1-dev fakeroot rpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile application
+        run: pnpm build
+
+      - name: Package desktop application
+        run: pnpm build-release
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-messenger-${{ runner.os }}-${{ runner.arch }}
+          path: release/*
+          if-no-files-found: error
+          retention-days: 14
